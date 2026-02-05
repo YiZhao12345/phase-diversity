@@ -70,8 +70,8 @@ def test(phi_test=None, nn=64, snr=100., object_fwhm_pix=0.0, guess_modes=20, re
     # create a test image
     p = Opticsetup(np.zeros((len(defoc_z), nn, nn)), xc=None, yc=None, N=None, defoc_z=defoc_z,
                       pupilType=0, flattening=1.0, obscuration=0.12, angle=0.,
-                      nedges=4, spiderAngle=0., spiderArms_m=np.full(4,0.02),
-                      spiderOffset_m=np.array([1,-1,1,-1])*0.02,
+                      nedges=4, spiderAngle=0., spiderArms=np.full(4,0.02),
+                      spiderOffset=np.array([1,-1,1,-1])*0.02,
                       illum=[1.0,0.1,0,-0.12,-0.152], wvl=633e-9, fratio=15.,
                       pixelSize=5e-6, edgeblur_percent=3, object_fwhm_pix=object_fwhm_pix)
 
@@ -139,6 +139,9 @@ def test(phi_test=None, nn=64, snr=100., object_fwhm_pix=0.0, guess_modes=20, re
     # Adjust layout
     fig.tight_layout()
     return p
+
+
+
 
 
 
